@@ -47,7 +47,7 @@ FROM (
 CREATE VIEW games_genres_agg
 AS
 SELECT game, JSON_GROUP_ARRAY(genre) as 'genres'
-FROM "_table1_old"
+FROM games_genres
 GROUP BY game
 ```
 
@@ -138,7 +138,7 @@ SELECT
 FROM 
     genres g
 LEFT JOIN 
-    "_table1_old" gg ON g.id = gg.genre
+    games_genres gg ON g.id = gg.genre
 LEFT JOIN 
     games_in_present gp ON gg.game = gp.id
 LEFT JOIN 
