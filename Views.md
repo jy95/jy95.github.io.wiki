@@ -154,7 +154,7 @@ ORDER BY
 ## platforms_stats
 
 ```sql
-CREATE VIEW platforms_stats
+CREATE VIEW platforms_stats 
 AS
 SELECT 
     p.id AS id,
@@ -165,17 +165,17 @@ SELECT
 FROM 
     platforms p
 LEFT JOIN
-    games gg ON gg.platform == p.id
+    games gg ON gg.platform = p.id AND gg.id NOT IN (SELECT dlc FROM games_dlcs)
 LEFT JOIN 
-    games_in_present gp ON gp.id == gg.id
+    games_in_present gp ON gp.id = gg.id
 LEFT JOIN 
-    games_in_future gf ON gf.id == gg.id
+    games_in_future gf ON gf.id = gg.id
 GROUP BY 
     p.id
 ORDER BY
     total DESC,
     total_available DESC,
-    total_unavailable DESC
+    total_unavailable DESC;
 ```
 
 ## series_as_json
