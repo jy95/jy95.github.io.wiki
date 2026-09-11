@@ -214,6 +214,7 @@ ORDER BY s.name;
 CREATE VIEW dlcs_as_json
 AS
 SELECT 
+	COALESCE(g.playlistId,g.videoId) AS id,
     g.title AS game_title,
     (
         SELECT 
