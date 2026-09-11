@@ -181,6 +181,7 @@ ORDER BY
 ```sql
 CREATE VIEW series_as_json AS
 SELECT 
+	s.id,
     s.name,
     (
         SELECT 
