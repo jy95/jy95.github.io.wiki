@@ -242,3 +242,37 @@ WHERE EXISTS (
 )
 ORDER BY g.title;
 ```
+
+## games_developers_agg
+
+```
+CREATE VIEW IF NOT EXISTS games_developers_agg AS
+SELECT 
+    gc.game,
+    JSON_GROUP_ARRAY(gc.company) AS developers
+FROM (
+    SELECT gc.game, gc.company
+    FROM games_companies gc
+    JOIN companies c ON c.id = gc.company
+    WHERE gc.role = 'developer'
+    ORDER BY c.name COLLATE NOCASE
+) gc
+GROUP BY gc.game;
+```
+
+## games_publishers_agg
+
+```
+CREATE VIEW IF NOT EXISTS games_publishers_agg AS
+SELECT 
+    gc.game,
+    JSON_GROUP_ARRAY(gc.company) AS publishers
+FROM (
+    SELECT gc.game, gc.company
+    FROM games_companies gc
+    JOIN companies c ON c.id = gc.company
+    WHERE gc.role = 'publisher'
+    ORDER BY c.name COLLATE NOCASE
+) gc
+GROUP BY gc.game;
+```
